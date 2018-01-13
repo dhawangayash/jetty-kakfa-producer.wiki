@@ -77,3 +77,16 @@ $>  ps -ef | grep java
 java -jar target/jetty-server-0.0.1-20171103_192221-jar-with-dependencies.jar com.jetty.server.JettySinkServer -zkServers localhost:2181 localhost:2182 localhost:2183 localhost:2184 localhost:2185
 ```
 
+
+
+## To connect to zookeeper you can use the zkcli shell
+
+```
+$ cd ~/Application/zknode1
+$ ./zknode1/bin/zkCli.sh
+[zk: localhost:2181(CONNECTED) 0] create /ua_client_list client1,client2
+[zk: localhost:2181(CONNECTED) 2] update /ua_client_list client1,client2,client3
+[zk: localhost:2181(CONNECTED) 4] get /ua_client_list
+client1,client2,client3
+
+```
