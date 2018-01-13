@@ -1,25 +1,24 @@
 Welcome to the jetty-kakfa-producer wiki!
 
-# h1. Building the server with zookeeper dependencies:
+# h1. The jetty server is dependent on zookeeper servers running on various port on localhost
+For this reason you need to start zookeeper on local host on various ports. 
 
 ## h2. Download the zookeeper server from this location and execute the following commands
 
 ```
-mdkir ~/Applications/; wget <<URL>> ~/Application
-tar -xvzf zkserver.tgz
-mv ./zknode1 ~/Application/zknode1
+mdkir ~/Application/
+curl -O ~/Application/zkserver.tgz <<URL>>
+cd ~/Application; tar -xvzf zkserver.tgz
 
 for i in 2 3 4 5
 do
 mkdir ~/Application/zknode$i
-cp -R ~/Application/
+cp -R ~/Application/zknode1/* ~/Application/zknode$i/
 done
-
 
 ```
 
-
-## h2. Create the zookeeper config files
+## h2. Create the zookeeper config files at /tmp location
 ```
 for i in 1 2 3 4 5
 do
@@ -31,6 +30,29 @@ $i
 EOF
 echo " === file name /tmp/zookeeperData$i/myid ==="
 cat /tmp/zookeeperData$i/myid
+popd > /dev/null
+done
+```
+
+## h2. Check if the zookeeper servers running on local are going to run in different ports
+```
+for i in 1 2 3 4 5
+do
+pushd ~/Applications/zknode$i/conf > /dev/null
+echo "=== file name ~/Applications/zkNode$i/conf ==="
+cat ~/Applications/zknode$i/conf/zoo.cfg
+popd > /dev/null
+done
+```
+
+
+## h2. Start the zookeeper server on various ports
+```
+for node in 1 2 3 4 5
+do
+pushd ~/Applications/zknode${node} > /dev/null
+echo " === `pwd` === "
+nohup ./bin/zkServer.sh start 2>&1 | tee /tmp/zkServer${node}.log
 popd > /dev/null
 done
 ```
