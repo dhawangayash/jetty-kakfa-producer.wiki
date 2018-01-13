@@ -46,7 +46,7 @@ done
 ```
 
 
-## h2. Start the zookeeper server on various ports
+## Start the zookeeper server on various ports
 ```
 for node in 1 2 3 4 5
 do
