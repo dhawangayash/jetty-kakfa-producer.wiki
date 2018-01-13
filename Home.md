@@ -1,9 +1,9 @@
 Welcome to the jetty-kakfa-producer wiki!
 
-# h1. The jetty server is dependent on zookeeper servers running on various port on localhost
+# The jetty server is dependent on zookeeper servers running on various port on localhost
 For this reason you need to start zookeeper on local host on various ports. 
 
-## h2. Download the zookeeper server from this location and execute the following commands
+## Download the zookeeper server from this location and execute the following commands
 
 ```
 mdkir ~/Application/
@@ -18,7 +18,7 @@ done
 
 ```
 
-## h2. Create the zookeeper config files at /tmp location
+## Create the zookeeper config files at /tmp location
 ```
 for i in 1 2 3 4 5
 do
@@ -34,7 +34,7 @@ popd > /dev/null
 done
 ```
 
-## h2. Check if the zookeeper servers running on local are going to run in different ports
+## Check if the zookeeper servers running on local are going to run in different ports
 ```
 for i in 1 2 3 4 5
 do
