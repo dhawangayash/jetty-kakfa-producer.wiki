@@ -5,10 +5,11 @@ The jetty server is dependent on zookeeper servers running on various port on lo
 For this reason you need to start zookeeper on local host on various ports. 
 
 ## Download the zookeeper server from this location and execute the following commands
+[zkserver.tgz](https://github.com/dhawangayash/jetty-kakfa-producer/blob/curator/zkserver.tgz)
 
 ```
 mdkir ~/Application/
-curl -O ~/Application/zkserver.tgz <<URL>>
+curl -O ~/Application/zkserver.tgz https://github.com/dhawangayash/jetty-kakfa-producer/blob/curator/zkserver.tgz
 cd ~/Application; tar -xvzf zkserver.tgz
 
 for i in 2 3 4 5
