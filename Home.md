@@ -64,3 +64,10 @@ nohup ./bin/zkServer.sh start 2>&1 | tee /tmp/zkServer${node}.log
 popd > /dev/null
 done
 ```
+
+## The way to test if zookeeper is running 
+```
+$>  ps -ef | grep java   
+# This should show you 5 zookeeper servers running in parallel...
+```
+
