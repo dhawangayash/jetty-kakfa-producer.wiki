@@ -71,3 +71,9 @@ $>  ps -ef | grep java
 # This should show you 5 zookeeper servers running in parallel...
 ```
 
+## Starting the jetty server requires the following command:
+
+```
+java -jar target/jetty-server-0.0.1-20171103_192221-jar-with-dependencies.jar com.jetty.server.JettySinkServer -zkServers localhost:2181 localhost:2182 localhost:2183 localhost:2184 localhost:2185
+```
+
