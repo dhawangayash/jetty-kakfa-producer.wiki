@@ -1,6 +1,7 @@
 Welcome to the jetty-kakfa-producer wiki!
 
-# The jetty server is dependent on zookeeper servers running on various port on localhost
+# Intro
+The jetty server is dependent on zookeeper servers running on various port on localhost
 For this reason you need to start zookeeper on local host on various ports. 
 
 ## Download the zookeeper server from this location and execute the following commands
