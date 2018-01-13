@@ -20,7 +20,7 @@ done
 
 ```
 
-## Create the zookeeper config files at /tmp location
+## Create the zookeeper ID files at /tmp location
 ```
 for i in 1 2 3 4 5
 do
@@ -34,6 +34,12 @@ echo " === file name /tmp/zookeeperData$i/myid ==="
 cat /tmp/zookeeperData$i/myid
 popd > /dev/null
 done
+```
+
+## Go to each zookeeper server config and modify the port to the unique port number so as to enable local run
+This step is necessary to check if zookeeper was running on separate ports in local system.
+```
+vim -o /Applications/zknode1/bin/../conf/zoo.cfg ~/Applications/zknode2/bin/../conf/zoo.cfg ~/Applications/zknode3/bin/../conf/zoo.cfg ~/Applications/zknode4/bin/../conf/zoo.cfg ~/Applications/zknode5/bin/../conf/zoo.cfg
 ```
 
 ## Check if the zookeeper servers running on local are going to run in different ports
